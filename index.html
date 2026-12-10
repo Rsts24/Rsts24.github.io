@@ -115,9 +115,54 @@ footer{padding:28px max(4vw,16px) 40px;color:#5d6676;font-size:13px}
 @media(max-width:700px){.nav{display:none}.contact{grid-template-columns:1fr}.hero{min-height:auto;padding-top:96px}.hero::after{background:linear-gradient(0deg,#0b0d12 10%,#0b0d12aa 60%,#0b0d1240)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rise{animation:none!important}}
 .rise{animation:rise 1.2s ease-out both}@keyframes rise{from{transform:scaleY(0)}}
+
+/* intro: wordmark rises in blue, yellow and orange, then zooms through light rays */
+#intro{display:none}
+.intro-on body{overflow:hidden}
+.intro-on #intro{position:fixed;inset:0;z-index:100;background:#04060a;display:grid;place-items:center;overflow:hidden;cursor:pointer;transition:opacity .45s}
+#intro.out{opacity:0}
+.iw{position:relative;z-index:2;text-align:center;animation:izoom 1.05s cubic-bezier(.7,0,.84,0) 2s forwards}
+.nm{display:flex;justify-content:center;font:800 clamp(64px,17vw,176px)/.9 Syne,sans-serif;letter-spacing:.01em}
+.nm span{display:inline-block;color:var(--c);background:linear-gradient(180deg,#fff6 0%,#fff0 45%),var(--c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:0 0 38px color-mix(in srgb,var(--c) 45%,transparent);transform-origin:50% 100%;animation:irise .6s cubic-bezier(.2,.9,.3,1.25) both}
+.iln{height:5px;margin:clamp(10px,2vw,18px) auto 0;width:0;background:linear-gradient(90deg,#1f6fff 0 33.3%,#ffc21a 33.3% 66.6%,#ff7a18 66.6%);border-radius:3px;animation:iline .7s ease-out .75s forwards}
+.ipf{margin-top:clamp(10px,2vw,16px);font:600 clamp(14px,2.4vw,22px) Inter,sans-serif;letter-spacing:.55em;padding-left:.55em;color:#f3f5f8;opacity:0;animation:ifade .6s ease-out 1.05s forwards}
+.rays{position:absolute;inset:0;display:flex;opacity:0;animation:iray 1.15s ease-in 1.95s forwards}
+.rays i{flex:var(--w);background:linear-gradient(180deg,transparent,var(--c) 30%,var(--c) 70%,transparent);opacity:var(--o)}
+.iskip{position:absolute;right:max(4vw,16px);bottom:max(4vh,16px);z-index:3;background:#0000;border:1.5px solid #ffffffb3;color:#fff;border-radius:4px;min-height:44px;padding:0 18px;font:600 15px Inter,sans-serif;opacity:0;animation:ifade .4s ease-out .6s forwards}
+.iskip:hover{background:#ffffff1f}
+@keyframes irise{from{opacity:0;transform:translateY(35%) scaleY(.15)}to{opacity:1;transform:none}}
+@keyframes iline{to{width:min(70vw,560px)}}
+@keyframes ifade{to{opacity:1}}
+@keyframes izoom{to{transform:scale(9);opacity:0;filter:blur(8px)}}
+@keyframes iray{0%{opacity:0;transform:scaleX(.15)}35%{opacity:1}100%{opacity:0;transform:scaleX(2.6)}}
 </style>
+<script>/* first-visit intro: not on back/forward, reload, links from my own pages, deep links, or reduced motion */
+(function(){try{var n=performance.getEntriesByType&&performance.getEntriesByType('navigation')[0],t=n?n.type:'navigate',r='',seen=false;
+try{r=document.referrer?new URL(document.referrer).origin:''}catch(e){}try{seen=sessionStorage.getItem('introSeen')==='1'}catch(e){}
+if(t!=='back_forward'&&t!=='reload'&&r!==location.origin&&!seen&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('intro-on')}catch(e){}})();
+</script>
 </head>
 <body>
+
+<div id="intro">
+  <div class="rays" id="rays" aria-hidden="true"></div>
+  <div class="iw" role="img" aria-label="Ritesh Portfolio">
+    <div class="nm"><span style="--c:#1f6fff;animation-delay:.05s">R</span><span style="--c:#3d86ff;animation-delay:.13s">I</span><span style="--c:#ffc21a;animation-delay:.21s">T</span><span style="--c:#ffb21a;animation-delay:.29s">E</span><span style="--c:#ff9a1a;animation-delay:.37s">S</span><span style="--c:#ff7a18;animation-delay:.45s">H</span></div>
+    <div class="iln"></div>
+    <div class="ipf">PORTFOLIO</div>
+  </div>
+  <button class="iskip" id="iskip">Skip intro</button>
+</div>
+<script>
+(function(){var h=document.documentElement,el=document.getElementById('intro');if(!h.classList.contains('intro-on')){el.remove();return}
+try{sessionStorage.setItem('introSeen','1')}catch(e){}
+var C=['#1f6fff','#ffc21a','#ff7a18'],r='';for(var k=0;k<27;k++)r+='<i style="--c:'+C[k%3]+';--w:'+(1+((k*7)%5))+';--o:'+(.35+((k*5)%6)/10)+'"></i>';document.getElementById('rays').innerHTML=r;
+var done=false;function end(){if(done)return;done=true;el.classList.add('out');setTimeout(function(){h.classList.remove('intro-on');el.remove()},460)}
+var t=setTimeout(end,3250);el.addEventListener('click',end);
+addEventListener('keydown',function k(e){if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();end();removeEventListener('keydown',k)}});
+addEventListener('pageshow',function(e){if(e.persisted)end()});
+})();
+</script>
 
 <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateT">
   <div>
