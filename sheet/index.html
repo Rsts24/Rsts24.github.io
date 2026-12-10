@@ -115,7 +115,8 @@ td .soon{background:light-dark(#f4ede0,#2c2617);color:light-dark(#7a5a12,#e3bd6a
 const L = {
   email:'mailto:rworkrs@gmail.com', linkedin:'https://www.linkedin.com/in/rks258', github:'https://github.com/Rsts24',
   upwork:'https://www.upwork.com/freelancers/~01caf4e3e60160f363', sql:'https://github.com/Rsts24/uk-retail-sql-analysis',
-  stampo:'https://github.com/Rsts24/stampo-crypto-buddy', stampoApp:'https://stampo-stamps.lovable.app'
+  stampo:'https://github.com/Rsts24/stampo-crypto-buddy', stampoApp:'https://stampo-stamps.lovable.app',
+  rec:'https://github.com/Rsts24/bank-rec-matcher', recApp:'https://rsts24.github.io/bank-rec-matcher/'
 };
 // cell helpers: plain string, or {v, f, c (class), href, html, note}
 const H = v => ({v, c:'h'});
@@ -160,6 +161,7 @@ const SHEETS = [
  {id:'projects', name:'Projects', widths:[250,140,64,320,150,130], rows:[
    [H('Project'),H('Type'),H('Year'),H('What it shows'),H('Open'),H('Code')],
    ['UK Retail Sales Analysis','SQL analysis',N(2026),{v:'9 analyses: revenue trends, RFM segments, cohort retention, market basket',c:'wrap-t'},A('Results',L.sql+'/tree/main/results'),A('Repository',L.sql)],
+   ['Bank Reconciliation Matcher','Finance tool',N(2026),{v:'Matches bank statement to cash book by reference, amount/date and batched settlements, then builds the rec statement',c:'wrap-t'},A('Try the tool',L.recApp),A('Repository',L.rec)],
    ['Stampo','Full-stack app',N(2026),{v:'Coffee-shop loyalty app on Supabase/PostgreSQL: 8 tables, row-level security, 12 SQL migrations',c:'wrap-t'},A('Try the app',L.stampoApp),A('Repository',L.stampo)],
    ['Occasion Greetings Page','Web',N(2025),'Dynamic occasion page deployed on Netlify','',A('GitHub',L.github)],
    ['Client websites ×2','Freelance',{v:'2024–25',c:'num'},{v:'AI-powered features, design to delivery, for two small businesses',c:'wrap-t'},'',''],
