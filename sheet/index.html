@@ -116,7 +116,9 @@ const L = {
   email:'mailto:rworkrs@gmail.com', linkedin:'https://www.linkedin.com/in/rks258', github:'https://github.com/Rsts24',
   upwork:'https://www.upwork.com/freelancers/~01caf4e3e60160f363', sql:'https://github.com/Rsts24/uk-retail-sql-analysis',
   stampo:'https://github.com/Rsts24/stampo-crypto-buddy', stampoApp:'https://stampo-stamps.lovable.app',
-  rec:'https://github.com/Rsts24/bank-rec-matcher', recApp:'https://rsts24.github.io/bank-rec-matcher/'
+  rec:'https://github.com/Rsts24/bank-rec-matcher', recApp:'https://rsts24.github.io/bank-rec-matcher/',
+  rtw:'https://github.com/Rsts24/right-to-work-tracker', rtwApp:'https://rsts24.github.io/right-to-work-tracker/',
+  rent:'https://github.com/Rsts24/rent-arrears-tracker', rentApp:'https://rsts24.github.io/rent-arrears-tracker/'
 };
 // cell helpers: plain string, or {v, f, c (class), href, html, note}
 const H = v => ({v, c:'h'});
@@ -162,6 +164,8 @@ const SHEETS = [
    [H('Project'),H('Type'),H('Year'),H('What it shows'),H('Open'),H('Code')],
    ['UK Retail Sales Analysis','SQL analysis',N(2026),{v:'9 analyses: revenue trends, RFM segments, cohort retention, market basket',c:'wrap-t'},A('Results',L.sql+'/tree/main/results'),A('Repository',L.sql)],
    ['Bank Reconciliation Matcher','Finance tool',N(2026),{v:'Matches bank statement to cash book by reference, amount/date and batched settlements, then builds the rec statement',c:'wrap-t'},A('Try the tool',L.recApp),A('Repository',L.rec)],
+   ['Right to Work Tracker','Compliance tool',N(2026),{v:'Follow-up check dates by check method, statutory-excuse gaps and retention flags for agencies',c:'wrap-t'},A('Try the tool',L.rtwApp),A('Repository',L.rtw)],
+   ['Rent Arrears Tracker','Property tool',N(2026),{v:'Allocates bank credits to tenancies, builds statements of account and tracks the Ground 8 threshold',c:'wrap-t'},A('Try the tool',L.rentApp),A('Repository',L.rent)],
    ['Stampo','Full-stack app',N(2026),{v:'Coffee-shop loyalty app on Supabase/PostgreSQL: 8 tables, row-level security, 12 SQL migrations',c:'wrap-t'},A('Try the app',L.stampoApp),A('Repository',L.stampo)],
    ['Occasion Greetings Page','Web',N(2025),'Dynamic occasion page deployed on Netlify','',A('GitHub',L.github)],
    ['Client websites ×2','Freelance',{v:'2024–25',c:'num'},{v:'AI-powered features, design to delivery, for two small businesses',c:'wrap-t'},'',''],
