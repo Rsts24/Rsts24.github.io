@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skill Sprint · Python, Power BI & LLMs | Ritesh Shetty</title>
+<meta name="description" content="A self-paced learning tool for Python, Power BI and LLM skills, with in-browser Python exercises that check your code, DAX practice, a sample dataset and a live prompt lab. Built by Ritesh Shetty.">
+<style>
+:root{color-scheme:dark;--bg:#0b0d12;--bg2:#141821;--card:#1b202b;--card2:#222837;--ink:#eef1f5;--mute:#9aa3b2;--acc:#1fd1b0;--acc2:#0f6e64;--line:#262c38;--py:#4a92ff;--pbi:#ffb624;--llm:#c07bff;--bad:#ff6b6b;--ok:#1fd1b0}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:10;background:rgba(11,13,18,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1100px;margin:auto;display:flex;align-items:center;gap:14px;padding:10px 16px;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:.02em;text-decoration:none;color:var(--ink);font-size:18px;white-space:nowrap}
+.logo b{color:var(--acc)}
+.nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+.nav a{padding:6px 11px;border-radius:999px;color:var(--mute);text-decoration:none;font-size:14px;white-space:nowrap}
+.nav a.on,.nav a:hover{background:var(--card);color:var(--ink)}
+.xp{font-size:13px;color:var(--mute);white-space:nowrap}
+.xp b{color:var(--ink)}
+main{max-width:1100px;margin:auto;padding:20px 16px 80px}
+h1{font-size:clamp(26px,5vw,38px);line-height:1.15;margin:8px 0 6px}
+h2{font-size:21px;margin:28px 0 12px}
+h3{font-size:17px;margin:0 0 6px}
+.lead{color:var(--mute);max-width:720px;margin:0 0 8px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.track{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink)}
+.track:hover{border-color:var(--c)}
+.ring{--p:0;width:74px;height:74px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}
+.ring span{width:58px;height:58px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:700;font-size:15px}
+.muted{color:var(--mute);font-size:14px}
+.stat{font-size:28px;font-weight:800}
+.pill{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;background:var(--card2);color:var(--mute);margin-right:6px}
+.pill.py{color:var(--py)}.pill.pbi{color:var(--pbi)}.pill.llm{color:var(--llm)}
+.next a{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--line);color:var(--ink);text-decoration:none}
+.next a:first-child{border-top:0}
+.next a:hover .t{color:var(--acc)}
+.heat{display:grid;grid-template-rows:repeat(7,12px);grid-auto-flow:column;grid-auto-columns:12px;gap:3px;margin-top:10px}
+.heat i{border-radius:3px;background:var(--line)}
+.heat i.l1{background:#0f6e64}.heat i.l2{background:#17a58c}.heat i.l3{background:#1fd1b0}
+.mods a{display:flex;gap:12px;align-items:center;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);text-decoration:none;margin-bottom:10px}
+.mods a:hover{border-color:var(--c)}
+.num{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--card2);font-weight:700;font-size:14px;flex:none}
+.num.done{background:var(--c);color:#0b0d12}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--c)}
+.lesson{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:6px 18px 10px}
+.lesson p,.lesson li{color:#d5dae3}
+.lesson h3{margin-top:16px}
+pre,code,textarea.code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px}
+pre{background:#0a0c10;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;line-height:1.5}
+code{background:#0a0c10;padding:1px 5px;border-radius:5px}
+pre code{background:none;padding:0}
+.task{margin-top:16px}
+.task .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.badge{font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.badge.done{border-color:var(--ok);color:var(--ok)}
+textarea{width:100%;background:#0a0c10;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px;resize:vertical}
+textarea.code{min-height:180px;line-height:1.5;tab-size:4;white-space:pre}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--acc2);border-color:var(--acc2)}
+input,select{background:#0a0c10;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.btn{background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 14px;font-size:14px}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--acc);color:#04110e;border-color:var(--acc);font-weight:700}
+.btn:disabled{opacity:.5;cursor:wait}
+.out{margin-top:10px;white-space:pre-wrap;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;background:#0a0c10;border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:none;max-height:300px;overflow:auto}
+.out.show{display:block}
+.out.ok{border-color:var(--ok)}.out.bad{border-color:var(--bad)}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+.opt{display:block;width:100%;text-align:left;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:8px}
+.opt.right{border-color:var(--ok);background:#0f2b27}
+.opt.wrong{border-color:var(--bad);background:#2e1517}
+.why{margin-top:10px;color:#d5dae3;display:none}
+.why.show{display:block}
+.check li{list-style:none;margin:6px 0}
+.check ul{padding-left:0}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.check input{margin-top:5px;accent-color:var(--acc)}
+.crumb{font-size:14px;color:var(--mute);text-decoration:none}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:26px}
+.note{border-left:3px solid var(--pbi);padding:8px 12px;background:var(--bg2);border-radius:0 10px 10px 0;color:#d5dae3;font-size:14px}
+footer{max-width:1100px;margin:auto;padding:0 16px 40px;color:var(--mute);font-size:13px}
+.lab label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+.lab input,.lab select{width:100%}
+@media(max-width:600px){.top .in{gap:8px}.xp{display:none}main{padding-top:14px}.lesson{padding:4px 14px 8px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="logo" href="#/">Skill<b>Sprint</b></a>
+  <nav class="nav" id="nav">
+    <a href="#/" data-k="home">Dashboard</a>
+    <a href="#/t/py" data-k="py">Python</a>
+    <a href="#/t/pbi" data-k="pbi">Power BI</a>
+    <a href="#/t/llm" data-k="llm">LLMs</a>
+    <a href="#/lab" data-k="lab">Prompt Lab</a>
+  </nav>
+  <div class="xp" id="xp"></div>
+</div></header>
+<main id="app"></main>
+<footer>Built by <a href="../">Ritesh Shetty</a> · Progress is saved in this browser only. Use Export on the dashboard to back it up or move it to another device. · <a href="https://github.com/Rsts24/Rsts24.github.io/tree/main/learn">Source on GitHub</a></footer>
+
+<script>
+"use strict";
+const R = String.raw;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const code = s => `<pre><code>${esc(s.replace(/^\n/, ""))}</code></pre>`;
+
+/* ================= CURRICULUM =================
+   Task types:
+   code   – Python run in the browser; tests are asserts run after your code
+   quiz   – multiple choice
+   reveal – write your own answer, then compare with a model answer
+   build  – a practical checklist you do in Power BI / your own machine
+*/
+const TRACKS = [
+{ id:"py", name:"Python for data & finance", short:"Python", color:"var(--py)",
+  blurb:"From variables to pandas reconciliations. Every exercise runs in your browser and is checked automatically.",
+  modules:[
+  { id:"py1", title:"Variables, maths & f-strings",
+    lesson:`
+<p>Python stores values in <b>variables</b>. You don't declare types: Python works them out.</p>
+${code(R`
+net = 250.00          # float
+qty = 3               # int
+supplier = "Brakes"   # str
+gross = round(net * 1.2, 2)
+print(f"{supplier}: £{gross:,.2f}")   # Brakes: £300.00
+`)}
+<h3>Things to remember</h3>
+<ul><li><code>/</code> always gives a float (<code>3/2 == 1.5</code>). <code>//</code> is whole-number division.</li>
+<li><code>round(x, 2)</code> rounds to 2 decimal places.</li>
+<li>f-strings: <code>f"{value:,.2f}"</code> adds thousands commas and 2 decimals.</li>
+<li><code>def</code> creates a function and <code>return</code> sends a value back.</li></ul>`,
+    tasks:[
+    { id:"py1a", type:"code", title:"VAT calculator",
+      prompt:"Write <code>add_vat(net, rate=0.2)</code> that returns the gross amount rounded to 2 decimal places.",
+      starter:R`def add_vat(net, rate=0.2):
+    # your code here
+    pass
+
+print(add_vat(100))`,
+      tests:R`assert add_vat(100) == 120.0, "add_vat(100) should be 120.0"
+assert add_vat(19.99) == 23.99, "add_vat(19.99) should be 23.99 (remember to round)"
+assert add_vat(50, 0.05) == 52.5, "add_vat(50, 0.05) should be 52.5"`,
+      hint:"Gross = net × (1 + rate). Wrap it in round(..., 2).",
+      solution:R`def add_vat(net, rate=0.2):
+    return round(net * (1 + rate), 2)`},
+    { id:"py1b", type:"code", title:"Format as pounds",
+      prompt:"Write <code>fmt_gbp(amount)</code> that returns text like <code>£1,234.50</code>. Negative amounts should look like <code>-£50.00</code>.",
+      starter:R`def fmt_gbp(amount):
+    pass
+
+print(fmt_gbp(1234.5))
+print(fmt_gbp(-50))`,
+      tests:R`assert fmt_gbp(1234.5) == "£1,234.50", f"got {fmt_gbp(1234.5)!r}"
+assert fmt_gbp(0) == "£0.00", f"got {fmt_gbp(0)!r}"
+assert fmt_gbp(-50) == "-£50.00", f"got {fmt_gbp(-50)!r}"
+assert fmt_gbp(1000000) == "£1,000,000.00"`,
+      hint:"Work out the sign first, then format abs(amount) with :,.2f",
+      solution:R`def fmt_gbp(amount):
+    sign = "-" if amount < 0 else ""
+    return f"{sign}£{abs(amount):,.2f}"`},
+    { id:"py1c", type:"quiz", q:"What does <code>7 // 2</code> return in Python 3?",
+      options:["3.5","3","4","An error"], answer:1,
+      why:"<code>//</code> is floor division, so it drops the remainder and gives 3. <code>7 / 2</code> would give 3.5."}
+  ]},
+  { id:"py2", title:"Lists & loops",
+    lesson:`
+<p>A <b>list</b> holds items in order. A <b>for loop</b> goes through them one at a time.</p>
+${code(R`
+amounts = [120.0, 45.5, 980.0, 15.25]
+total = 0
+for a in amounts:
+    if a > 100:
+        total += a
+print(total)            # 1100.0
+
+# The same thing as a list comprehension:
+big = [a for a in amounts if a > 100]
+print(sum(big))
+`)}
+<ul><li><code>len(x)</code> counts items, and <code>sum()</code>, <code>min()</code> and <code>max()</code> work on lists of numbers.</li>
+<li>A <b>set</b> (<code>seen = set()</code>) is a fast way to remember what you've already seen.</li></ul>`,
+    tasks:[
+    { id:"py2a", type:"code", title:"Total over a limit",
+      prompt:"Write <code>total_over(amounts, limit)</code>, which returns the sum of the amounts that are <b>strictly greater</b> than <code>limit</code>, rounded to 2dp.",
+      starter:R`def total_over(amounts, limit):
+    pass
+
+print(total_over([120.0, 45.5, 980.0, 15.25], 100))`,
+      tests:R`assert total_over([120.0, 45.5, 980.0, 15.25], 100) == 1100.0
+assert total_over([100, 100.01], 100) == 100.01, "100 itself is not greater than 100"
+assert total_over([], 10) == 0, "an empty list should give 0"`,
+      hint:"sum(a for a in amounts if a > limit), then round it.",
+      solution:R`def total_over(amounts, limit):
+    return round(sum(a for a in amounts if a > limit), 2)`},
+    { id:"py2b", type:"code", title:"Find a duplicate payment",
+      prompt:"Write <code>first_duplicate(refs)</code>, which returns the first reference that appears for a second time, or <code>None</code> if there are no duplicates. Catching duplicate payments is a real month-end check.",
+      starter:R`def first_duplicate(refs):
+    pass
+
+print(first_duplicate(["INV1", "INV2", "INV1"]))`,
+      tests:R`assert first_duplicate(["A", "B", "A"]) == "A"
+assert first_duplicate(["X", "Y"]) is None, "no duplicates should return None"
+assert first_duplicate(["1", "2", "2", "1"]) == "2", "'2' is the first one seen twice"`,
+      hint:"Keep a set of refs you've seen. As you loop, return the ref as soon as it's already in the set.",
+      solution:R`def first_duplicate(refs):
+    seen = set()
+    for r in refs:
+        if r in seen:
+            return r
+        seen.add(r)
+    return None`},
+    { id:"py2c", type:"quiz", q:"What is <code>[x * 2 for x in range(3)]</code>?",
+      options:["[2, 4, 6]","[0, 2, 4]","[0, 1, 2, 0, 1, 2]","[1, 2, 3]"], answer:1,
+      why:"<code>range(3)</code> gives 0, 1, 2, and doubling each one gives [0, 2, 4]."}
+  ]},
+  { id:"py3", title:"Dictionaries",
+    lesson:`
+<p>A <b>dict</b> maps keys to values. It's Python's version of a lookup table or a SUMIF.</p>
+${code(R`
+invoices = [("Brakes", 120.0), ("Bidfood", 80.0), ("Brakes", 30.5)]
+totals = {}
+for supplier, amount in invoices:
+    totals[supplier] = totals.get(supplier, 0) + amount
+print(totals)   # {'Brakes': 150.5, 'Bidfood': 80.0}
+
+top = max(totals, key=totals.get)   # key with the biggest value
+`)}
+<ul><li><code>d.get(key, default)</code> returns the default if the key is missing, instead of raising an error.</li>
+<li><code>for k, v in d.items():</code> loops over keys and values together.</li></ul>`,
+    tasks:[
+    { id:"py3a", type:"code", title:"Totals by supplier",
+      prompt:"Write <code>totals_by_supplier(invoices)</code>. It takes a list of <code>(supplier, amount)</code> tuples and returns a dict of supplier → total, rounded to 2dp.",
+      starter:R`def totals_by_supplier(invoices):
+    pass
+
+print(totals_by_supplier([("Brakes", 120.0), ("Bidfood", 80.0), ("Brakes", 30.5)]))`,
+      tests:R`r = totals_by_supplier([("Brakes", 120.0), ("Bidfood", 80.0), ("Brakes", 30.5)])
+assert r == {"Brakes": 150.5, "Bidfood": 80.0}, f"got {r}"
+assert totals_by_supplier([]) == {}
+r2 = totals_by_supplier([("A", 0.1), ("A", 0.2)])
+assert r2 == {"A": 0.3}, f"round your totals: got {r2}"`,
+      hint:"Use totals.get(supplier, 0) + amount, then round every value at the end.",
+      solution:R`def totals_by_supplier(invoices):
+    totals = {}
+    for supplier, amount in invoices:
+        totals[supplier] = totals.get(supplier, 0) + amount
+    return {k: round(v, 2) for k, v in totals.items()}`},
+    { id:"py3b", type:"code", title:"Biggest supplier",
+      prompt:"Write <code>top_supplier(invoices)</code>, which returns the name of the supplier with the highest total spend. You can call your function from the last task, but you need to paste it in here too.",
+      starter:R`def top_supplier(invoices):
+    pass
+
+print(top_supplier([("Brakes", 120.0), ("Bidfood", 180.0), ("Brakes", 30.5)]))`,
+      tests:R`assert top_supplier([("Brakes", 120.0), ("Bidfood", 180.0), ("Brakes", 30.5)]) == "Bidfood"
+assert top_supplier([("A", 10), ("B", 5), ("B", 6)]) == "B"`,
+      hint:"Build the totals dict, then max(totals, key=totals.get).",
+      solution:R`def top_supplier(invoices):
+    totals = {}
+    for s, a in invoices:
+        totals[s] = totals.get(s, 0) + a
+    return max(totals, key=totals.get)`},
+    { id:"py3c", type:"quiz", q:"<code>d = {'a': 1}</code>. What does <code>d.get('x', 0)</code> return?",
+      options:["None","KeyError","0","'x'"], answer:2,
+      why:"<code>.get</code> returns the default you give it (0) when the key is missing. <code>d['x']</code> would raise a KeyError."}
+  ]},
+  { id:"py4", title:"Functions & errors",
+    lesson:`
+<p>Real data is messy. Use <b>try / except</b> to handle bad values, and <b>raise</b> to stop with a clear message.</p>
+${code(R`
+def safe_float(text):
+    try:
+        return float(text)
+    except ValueError:
+        return None
+
+def check_positive(x):
+    if x < 0:
+        raise ValueError(f"Expected a positive number, got {x}")
+    return x
+`)}
+<ul><li>String methods help with cleaning: <code>.strip()</code>, <code>.replace("£", "")</code>, <code>.startswith("(")</code>.</li>
+<li>In accounting exports, <code>(250.00)</code> often means minus 250.</li></ul>`,
+    tasks:[
+    { id:"py4a", type:"code", title:"Parse money from an export",
+      prompt:"Write <code>parse_money(text)</code> that turns <code>\"£1,234.50\"</code> into <code>1234.5</code> and <code>\"(250.00)\"</code> into <code>-250.0</code>, ignores spaces around the text, and raises a <code>ValueError</code> for anything that isn't a number.",
+      starter:R`def parse_money(text):
+    pass
+
+print(parse_money("£1,234.50"))
+print(parse_money("(250.00)"))`,
+      tests:R`assert parse_money("£1,234.50") == 1234.5
+assert parse_money("(250.00)") == -250.0, "brackets mean negative"
+assert parse_money("  12 ") == 12.0, "strip the spaces"
+assert parse_money("-£3.10") == -3.1 or parse_money("-3.10") == -3.1
+try:
+    parse_money("abc")
+    raise AssertionError("parse_money('abc') should raise ValueError")
+except ValueError:
+    pass`,
+      hint:"Strip, remove £ and commas, check for brackets, then float(). float('abc') already raises ValueError.",
+      solution:R`def parse_money(text):
+    s = text.strip().replace("£", "").replace(",", "")
+    neg = s.startswith("(") and s.endswith(")")
+    if neg:
+        s = s[1:-1]
+    value = float(s)   # raises ValueError if it's not a number
+    return -value if neg else value`},
+    { id:"py4b", type:"quiz", q:"Your script hits <code>int(\"12.5\")</code>. What happens?",
+      options:["Returns 12","Returns 13","Raises ValueError","Returns 12.5"], answer:2,
+      why:"<code>int()</code> won't parse a string with a decimal point. Use <code>int(float(\"12.5\"))</code> or <code>round(float(...))</code> instead."}
+  ]},
+  { id:"py5", title:"Reading CSV data",
+    lesson:`
+<p>The <code>csv</code> module reads exports straight into Python. <code>DictReader</code> gives you each row as a dict keyed by the column headers.</p>
+${code(R`
+import csv, io
+
+data = """date,code,description,amount
+2026-11-01,6000,Brakes food,120.50
+2026-11-02,6100,Electricity,80.00"""
+
+for row in csv.DictReader(io.StringIO(data)):
+    print(row["code"], float(row["amount"]))
+`)}
+<p>In real scripts you would use <code>open("file.csv", newline="")</code> instead of <code>io.StringIO</code>. Every value comes back as text, so convert numbers with <code>float()</code>.</p>`,
+    tasks:[
+    { id:"py5a", type:"code", title:"Totals by nominal code",
+      prompt:"Write <code>total_by_code(csv_text)</code>, which returns a dict of nominal code (as a string) → total amount (rounded to 2dp).",
+      starter:R`import csv, io
+
+DATA = """date,code,description,amount
+2026-11-01,6000,Brakes food,120.50
+2026-11-02,6100,Electricity,80.00
+2026-11-03,6000,Bidfood,45.25
+2026-11-05,7200,Cleaning,30.00"""
+
+def total_by_code(csv_text):
+    pass
+
+print(total_by_code(DATA))`,
+      tests:R`_d = """date,code,description,amount
+2026-11-01,6000,A,120.50
+2026-11-02,6100,B,80.00
+2026-11-03,6000,C,45.25"""
+r = total_by_code(_d)
+assert r == {"6000": 165.75, "6100": 80.0}, f"got {r}"
+assert total_by_code("date,code,description,amount") == {}, "headers only should give {}"`,
+      hint:"Loop over csv.DictReader(io.StringIO(csv_text)) and add float(row['amount']) to totals[row['code']].",
+      solution:R`import csv, io
+
+def total_by_code(csv_text):
+    totals = {}
+    for row in csv.DictReader(io.StringIO(csv_text)):
+        totals[row["code"]] = totals.get(row["code"], 0) + float(row["amount"])
+    return {k: round(v, 2) for k, v in totals.items()}`},
+    { id:"py5b", type:"quiz", q:"You read <code>amount</code> with <code>csv.DictReader</code>. What type is <code>row['amount']</code>?",
+      options:["float","int","str","Decimal"], answer:2,
+      why:"The csv module gives you every value as a string, so you have to convert it yourself. pandas guesses the types for you."}
+  ]},
+  { id:"py6", title:"pandas basics", pandas:true,
+    lesson:`
+<p><b>pandas</b> is Excel in code. A <b>DataFrame</b> is a table, and a <b>Series</b> is one column.</p>
+${code(R`
+import pandas as pd, io
+df = pd.read_csv(io.StringIO(DATA), dtype={"code": str})
+
+df.head()                                  # first rows
+df[df["amount"] > 100]                     # filter
+df.groupby("code")["amount"].sum()         # pivot / SUMIF
+df["month"] = pd.to_datetime(df["date"]).dt.strftime("%Y-%m")
+df.sort_values("amount", ascending=False)
+`)}
+<p class="note">The first pandas run downloads pandas into your browser (about 10 MB, once per visit). It can take 10–20 seconds.</p>`,
+    tasks:[
+    { id:"py6a", type:"code", pandas:true, title:"Monthly totals",
+      prompt:"Write <code>monthly_totals(df)</code>, which returns a Series of total <code>amount</code> by month (index like <code>'2026-10'</code>), rounded to 2dp. Don't change the DataFrame that's passed in.",
+      starter:R`import pandas as pd, io
+
+DATA = """date,code,description,amount
+2026-10-03,6000,Brakes,100.00
+2026-10-20,6100,Electricity,50.50
+2026-11-02,6000,Bidfood,20.00"""
+
+def monthly_totals(df):
+    pass
+
+df = pd.read_csv(io.StringIO(DATA), dtype={"code": str})
+print(monthly_totals(df))`,
+      tests:R`import pandas as pd
+_t = pd.DataFrame({"date":["2026-10-03","2026-10-20","2026-11-02"],"code":["6000","6100","6000"],"description":["a","b","c"],"amount":[100.0,50.5,20.0]})
+_r = monthly_totals(_t)
+assert _r is not None, "return the Series"
+assert abs(_r.loc["2026-10"] - 150.5) < 0.001, "October should total 150.50"
+assert abs(_r.loc["2026-11"] - 20.0) < 0.001, "November should total 20.00"
+assert list(_t.columns) == ["date","code","description","amount"], "don't add columns to the original df; use df.copy()"`,
+      hint:"Make df = df.copy(), add a 'month' column with pd.to_datetime(...).dt.strftime('%Y-%m'), then group by it.",
+      solution:R`import pandas as pd
+
+def monthly_totals(df):
+    df = df.copy()
+    df["month"] = pd.to_datetime(df["date"]).dt.strftime("%Y-%m")
+    return df.groupby("month")["amount"].sum().round(2)`},
+    { id:"py6b", type:"code", pandas:true, title:"Top cost codes",
+      prompt:"Write <code>top_codes(df, n=3)</code>, which returns a <b>list</b> of the n codes with the highest total amount, biggest first.",
+      starter:R`import pandas as pd
+
+def top_codes(df, n=3):
+    pass
+
+df = pd.DataFrame({"code":["6000","6100","6000","7200","6100"],"amount":[100,300,50,20,10]})
+print(top_codes(df, 2))`,
+      tests:R`import pandas as pd
+_t = pd.DataFrame({"code":["6000","6100","6000","7200","6100"],"amount":[100,300,50,20,10]})
+assert top_codes(_t, 2) == ["6100","6000"], f"got {top_codes(_t, 2)}"
+assert top_codes(_t) == ["6100","6000","7200"]`,
+      hint:"groupby('code')['amount'].sum().sort_values(ascending=False).head(n).index.tolist()",
+      solution:R`def top_codes(df, n=3):
+    return (df.groupby("code")["amount"].sum()
+              .sort_values(ascending=False)
+              .head(n).index.tolist())`}
+  ]},
+  { id:"py7", title:"Reconciliation with pandas", pandas:true,
+    lesson:`
+<p><code>merge</code> is VLOOKUP and XLOOKUP in one. Use <code>indicator=True</code> to see which side each row came from, which is ideal for reconciliations.</p>
+${code(R`
+m = bank.merge(ledger, on="ref", how="outer",
+               suffixes=("_bank", "_ledger"), indicator=True)
+m["_merge"].value_counts()
+# left_only  -> on the bank statement, not in the ledger
+# right_only -> in the ledger, not on the bank statement
+# both       -> matched (but check the amounts!)
+`)}
+<p>This is the same logic as your <a href="https://github.com/Rsts24/bank-rec-matcher" target="_blank" rel="noopener">bank-rec-matcher</a> project, this time in Python.</p>`,
+    tasks:[
+    { id:"py7a", type:"code", pandas:true, title:"Unmatched bank lines",
+      prompt:"Write <code>unmatched(bank, ledger)</code>, which returns the rows of <code>bank</code> whose <code>ref</code> is not in <code>ledger</code>, with the same columns as <code>bank</code>.",
+      starter:R`import pandas as pd
+
+bank = pd.DataFrame({"ref":["INV1","INV2","INV3","INV4"],"amount":[100,250,75,40]})
+ledger = pd.DataFrame({"ref":["INV1","INV2","INV4","INV9"],"amount":[100,200,40,10]})
+
+def unmatched(bank, ledger):
+    pass
+
+print(unmatched(bank, ledger))`,
+      tests:R`import pandas as pd
+_b = pd.DataFrame({"ref":["INV1","INV2","INV3","INV4"],"amount":[100,250,75,40]})
+_l = pd.DataFrame({"ref":["INV1","INV2","INV4","INV9"],"amount":[100,200,40,10]})
+_r = unmatched(_b, _l)
+assert list(_r["ref"]) == ["INV3"], f"got {list(_r['ref'])}"
+assert list(_r.columns) == ["ref","amount"], f"columns should be ref, amount; got {list(_r.columns)}"`,
+      hint:"bank[~bank['ref'].isin(ledger['ref'])] works, and so does a left merge with indicator=True.",
+      solution:R`def unmatched(bank, ledger):
+    return bank[~bank["ref"].isin(ledger["ref"])]`},
+    { id:"py7b", type:"code", pandas:true, title:"Amount mismatches",
+      prompt:"Write <code>amount_mismatches(bank, ledger)</code>, which returns a <b>list</b> of refs that appear in both tables but with different amounts.",
+      starter:R`import pandas as pd
+
+bank = pd.DataFrame({"ref":["INV1","INV2","INV3","INV4"],"amount":[100,250,75,40]})
+ledger = pd.DataFrame({"ref":["INV1","INV2","INV4","INV9"],"amount":[100,200,40,10]})
+
+def amount_mismatches(bank, ledger):
+    pass
+
+print(amount_mismatches(bank, ledger))`,
+      tests:R`import pandas as pd
+_b = pd.DataFrame({"ref":["INV1","INV2","INV3","INV4"],"amount":[100,250,75,40]})
+_l = pd.DataFrame({"ref":["INV1","INV2","INV4","INV9"],"amount":[100,200,40,10]})
+assert amount_mismatches(_b, _l) == ["INV2"], f"got {amount_mismatches(_b, _l)}"
+_l2 = pd.DataFrame({"ref":["INV1"],"amount":[100.001]})
+assert amount_mismatches(_b, _l2) == [], "ignore differences under half a penny"`,
+      hint:"Inner merge on ref with suffixes, then keep rows where abs(amount_bank - amount_ledger) > 0.005.",
+      solution:R`def amount_mismatches(bank, ledger):
+    m = bank.merge(ledger, on="ref", suffixes=("_bank", "_ledger"))
+    diff = (m["amount_bank"] - m["amount_ledger"]).abs() > 0.005
+    return m.loc[diff, "ref"].tolist()`}
+  ]},
+  { id:"py8", title:"Dates & aged debt",
+    lesson:`
+<p>The <code>datetime</code> module handles dates. Subtracting one date from another gives a <code>timedelta</code>, and <code>.days</code> gives you the number of days.</p>
+${code(R`
+from datetime import date
+due = date(2026, 10, 31)
+today = date(2026, 12, 15)
+print((today - due).days)   # 45
+`)}
+<p>An <b>aged debt report</b> sorts unpaid invoices into age buckets (0–30, 31–60, 61–90 and 90+ days) so credit control knows who to chase first.</p>`,
+    tasks:[
+    { id:"py8a", type:"code", title:"Age bucket",
+      prompt:"Write <code>age_bucket(inv_date, today)</code>, which returns <code>\"0-30\"</code>, <code>\"31-60\"</code>, <code>\"61-90\"</code> or <code>\"90+\"</code>.",
+      starter:R`from datetime import date, timedelta
+
+def age_bucket(inv_date, today):
+    pass
+
+print(age_bucket(date(2026, 10, 1), date(2026, 12, 15)))`,
+      tests:R`from datetime import date, timedelta
+_t = date(2026, 12, 15)
+assert age_bucket(_t, _t) == "0-30"
+assert age_bucket(_t - timedelta(30), _t) == "0-30", "30 days is still 0-30"
+assert age_bucket(_t - timedelta(31), _t) == "31-60"
+assert age_bucket(_t - timedelta(90), _t) == "61-90"
+assert age_bucket(_t - timedelta(91), _t) == "90+"`,
+      hint:"days = (today - inv_date).days, then use if / elif with <= 30, <= 60 and <= 90.",
+      solution:R`def age_bucket(inv_date, today):
+    days = (today - inv_date).days
+    if days <= 30:
+        return "0-30"
+    if days <= 60:
+        return "31-60"
+    if days <= 90:
+        return "61-90"
+    return "90+"`},
+    { id:"py8b", type:"code", title:"Aged debt summary",
+      prompt:"Write <code>aged_summary(invoices, today)</code>. It takes a list of <code>(inv_date, amount)</code> and returns a dict with <b>all four</b> buckets as keys (zero if a bucket is empty), with totals rounded to 2dp. Include your <code>age_bucket</code> function.",
+      starter:R`from datetime import date
+
+def age_bucket(inv_date, today):
+    pass
+
+def aged_summary(invoices, today):
+    pass
+
+print(aged_summary([(date(2026, 12, 1), 100), (date(2026, 8, 1), 50)], date(2026, 12, 15)))`,
+      tests:R`from datetime import date
+_t = date(2026, 12, 15)
+r = aged_summary([(date(2026, 12, 1), 100), (date(2026, 12, 10), 20.5), (date(2026, 8, 1), 50)], _t)
+assert r == {"0-30": 120.5, "31-60": 0, "61-90": 0, "90+": 50}, f"got {r}"
+assert aged_summary([], _t) == {"0-30": 0, "31-60": 0, "61-90": 0, "90+": 0}`,
+      hint:"Start with totals = {'0-30': 0, '31-60': 0, '61-90': 0, '90+': 0} and add to totals[age_bucket(d, today)].",
+      solution:R`def age_bucket(inv_date, today):
+    days = (today - inv_date).days
+    if days <= 30: return "0-30"
+    if days <= 60: return "31-60"
+    if days <= 90: return "61-90"
+    return "90+"
+
+def aged_summary(invoices, today):
+    totals = {"0-30": 0, "31-60": 0, "61-90": 0, "90+": 0}
+    for d, amount in invoices:
+        totals[age_bucket(d, today)] += amount
+    return {k: round(v, 2) for k, v in totals.items()}`}
+  ]},
+  { id:"py9", title:"Capstone: Python Excel Report Builder",
+    lesson:`
+<p>This is the <b>"Python Excel Report Builder"</b> marked as coming soon on your portfolio. Build it on your own computer and publish it to GitHub.</p>
+<h3>Set up</h3>
+${code(R`
+# Install Python 3.12+ from python.org, then in a terminal:
+python -m venv .venv
+.venv\Scripts\activate        # Windows  (Mac: source .venv/bin/activate)
+pip install pandas openpyxl
+`)}
+<h3>Skeleton</h3>
+${code(R`
+import pandas as pd
+from pathlib import Path
+
+files = Path("input").glob("*.csv")
+df = pd.concat((pd.read_csv(f) for f in files), ignore_index=True)
+df["amount"] = pd.to_numeric(df["amount"], errors="coerce")
+summary = df.pivot_table(index="code", columns="month",
+                         values="amount", aggfunc="sum", fill_value=0)
+
+with pd.ExcelWriter("report.xlsx", engine="openpyxl") as xw:
+    df.to_excel(xw, "Data", index=False)
+    summary.to_excel(xw, "Summary")
+`)}`,
+    tasks:[
+    { id:"py9a", type:"build", title:"Ship the report builder",
+      steps:["Create a GitHub repo called python-excel-report-builder","Make 3 messy sample CSVs (synthetic data, no real company data)","Clean them: remove blank rows, fix £ text amounts with your parse_money()","Write a Summary sheet (pivot by code × month) and a Data sheet","Add a bar chart with openpyxl.chart","Write a README with a screenshot, how to run it, and what it saves (\"replaces 45 minutes of manual work\")","Update the portfolio card from COMING SOON to live"]}
+  ]}
+]},
+
+{ id:"pbi", name:"Power BI for finance reporting", short:"Power BI", color:"var(--pbi)",
+  blurb:"Power Query, data modelling, DAX and time intelligence, using a sample sales dataset you can download here.",
+  modules:[
+  { id:"pbi1", title:"Get set up & Power Query",
+    lesson:`
+<p><b>Power BI Desktop</b> is free on Windows (Microsoft Store). On a Mac you need a Windows VM or Power BI in a browser with a work account.</p>
+<h3>The workflow</h3>
+<ol><li><b>Get data</b>: CSV, Excel, SQL and so on.</li>
+<li><b>Transform</b> in Power Query: fix types, remove columns, split and merge. Each step is recorded in M code, so it reruns on refresh.</li>
+<li><b>Model</b>: relationships between tables.</li>
+<li><b>DAX</b>: measures (calculations).</li>
+<li><b>Visualise</b>, then publish.</li></ol>
+<p>Download the sample dataset below. It's three CSVs (Sales, Products, Regions) of synthetic UK sales data from Jan 2025 to Nov 2026.</p>
+<div class="row"><button class="btn pri" onclick="downloadData()">Download sample dataset (3 CSVs)</button></div>`,
+    tasks:[
+    { id:"pbi1a", type:"build", title:"Load and clean the data",
+      steps:["Install Power BI Desktop","Get data → Text/CSV → load Sales.csv, Products.csv, Regions.csv","Open Power Query (Transform data). Set OrderDate to Date and UnitPrice/UnitCost to Fixed decimal","Add a custom column Revenue = [Qty] * [UnitPrice]","Look at Applied Steps: this is your recorded, repeatable cleaning","Close & Apply"]},
+    { id:"pbi1b", type:"quiz", q:"Where should you fix wrong data types and remove junk columns?",
+      options:["In DAX measures","In Power Query, before loading","In the visual's format pane","In Excel before every refresh"], answer:1,
+      why:"Power Query steps rerun on every refresh, so you fix the data once and it stays fixed. That's the whole point: no manual cleaning every month."},
+    { id:"pbi1c", type:"quiz", q:"Power Query records your steps in which language?",
+      options:["DAX","SQL","M","Python"], answer:2,
+      why:"Power Query uses <b>M</b>. DAX is used for measures and calculated columns in the model."}
+  ]},
+  { id:"pbi2", title:"Data modelling: star schema",
+    lesson:`
+<p>A <b>star schema</b> has one <b>fact</b> table (events with numbers: Sales) surrounded by <b>dimension</b> tables (descriptions: Products, Regions, Date).</p>
+${code(R`
+        Products            Regions
+            \               /
+     (1)  ProductID    RegionID  (1)
+              \         /
+          (*)  Sales (fact)  (*)
+                   |
+                OrderDate
+                   |
+                Date (1)
+`)}
+<ul><li>Relationships are usually <b>one-to-many</b>: one product to many sales lines.</li>
+<li>Filters flow from the dimension (the "one" side) to the fact (the "many" side).</li>
+<li>Always add a proper <b>Date table</b>. Time intelligence needs one.</li></ul>`,
+    tasks:[
+    { id:"pbi2a", type:"quiz", q:"In this dataset, which is the fact table?",
+      options:["Products","Regions","Sales","Date"], answer:2,
+      why:"Sales holds the events and the numbers (Qty, price, cost). The others describe them."},
+    { id:"pbi2b", type:"quiz", q:"Products → Sales is which kind of relationship?",
+      options:["One-to-one","One-to-many","Many-to-many","No relationship needed"], answer:1,
+      why:"Each product appears once in Products and many times in Sales."},
+    { id:"pbi2c", type:"build", title:"Build the model",
+      steps:["Open Model view and drag Products[ProductID] onto Sales[ProductID]","Do the same for Regions[RegionID] to Sales[RegionID]","Create a Date table: Modelling → New table → Date = CALENDAR(DATE(2025,1,1), DATE(2026,12,31))","Add columns: Year = YEAR('Date'[Date]), Month = FORMAT('Date'[Date], \"YYYY-MM\")","Relate 'Date'[Date] to Sales[OrderDate] and mark it as a date table","Hide the ID columns in Sales from report view"]}
+  ]},
+  { id:"pbi3", title:"DAX measures",
+    lesson:`
+<p>A <b>measure</b> is a calculation that responds to filters (slicers, visuals). A <b>calculated column</b> is worked out row by row and stored in the table.</p>
+${code(R`
+Total Revenue = SUMX(Sales, Sales[Qty] * Sales[UnitPrice])
+Total Cost    = SUMX(Sales, Sales[Qty] * Sales[UnitCost])
+Gross Profit  = [Total Revenue] - [Total Cost]
+GP %          = DIVIDE([Gross Profit], [Total Revenue])
+`)}
+<ul><li>Use <code>DIVIDE()</code> rather than <code>/</code>, because it returns blank instead of an error when dividing by zero.</li>
+<li>The <b>X functions</b> (SUMX, AVERAGEX) go through a table row by row.</li>
+<li>Prefer measures. Use calculated columns only when you need to slice by the value.</li></ul>`,
+    tasks:[
+    { id:"pbi3a", type:"reveal", title:"Write it: Average order value",
+      prompt:"Write a measure for average revenue per order (Sales has one row per order line, and OrderID can repeat).",
+      model:R`Avg Order Value =
+DIVIDE( [Total Revenue], DISTINCTCOUNT( Sales[OrderID] ) )`,
+      why:"Use DISTINCTCOUNT, because a plain COUNT would count order lines rather than orders."},
+    { id:"pbi3b", type:"quiz", q:"Revenue for a 'Category' slicer should be a…",
+      options:["Calculated column","Measure","Power Query step","Separate table"], answer:1,
+      why:"A measure is recalculated for whatever the slicer and visual filters are, so it's always right in context."},
+    { id:"pbi3c", type:"reveal", title:"Write it: Units sold",
+      prompt:"Write a measure for total units sold.",
+      model:R`Units Sold = SUM( Sales[Qty] )`,
+      why:"A plain SUM of one column is enough here. You only need SUMX when you multiply columns row by row."}
+  ]},
+  { id:"pbi4", title:"CALCULATE & filter context",
+    lesson:`
+<p><code>CALCULATE</code> is the most important function in DAX. It works out an expression with <b>changed filters</b>.</p>
+${code(R`
+North Revenue = CALCULATE( [Total Revenue], Regions[Region] = "North" )
+
+% of Total =
+DIVIDE( [Total Revenue],
+        CALCULATE( [Total Revenue], ALL( Products ) ) )
+`)}
+<ul><li><b>Filter context</b> is the set of filters applied to a calculation: the row of a table visual, slicers, page filters.</li>
+<li><code>ALL(table)</code> removes filters from that table, which is how you get a grand total for "% of total".</li></ul>`,
+    tasks:[
+    { id:"pbi4a", type:"reveal", title:"Write it: Beverages revenue",
+      prompt:"Products has a Category column. Write a measure for revenue from the \"Beverages\" category only.",
+      model:R`Beverages Revenue =
+CALCULATE( [Total Revenue], Products[Category] = "Beverages" )`,
+      why:"CALCULATE replaces any existing filter on Products[Category] with Beverages."},
+    { id:"pbi4b", type:"reveal", title:"Write it: Share of region",
+      prompt:"Write a measure for each region's share of total revenue (ignoring the region filter).",
+      model:R`Region Share =
+DIVIDE( [Total Revenue],
+        CALCULATE( [Total Revenue], ALL( Regions ) ) )`,
+      why:"ALL(Regions) removes the region filter in the denominator, so you get each region ÷ all regions."},
+    { id:"pbi4c", type:"quiz", q:"A table visual shows Revenue by Region. In the 'South' row, what is the filter context?",
+      options:["No filters","Regions[Region] = \"South\" (plus any slicers)","Only the slicers","All regions"], answer:1,
+      why:"Each row of a visual adds its own filter on top of the slicers and page filters."}
+  ]},
+  { id:"pbi5", title:"Time intelligence",
+    lesson:`
+<p>Finance runs on comparisons: month-to-date, year-to-date, against last year. DAX has functions for these, but they need a Date table that's related and marked as a date table.</p>
+${code(R`
+Revenue YTD = TOTALYTD( [Total Revenue], 'Date'[Date] )
+
+Revenue LY  = CALCULATE( [Total Revenue], SAMEPERIODLASTYEAR( 'Date'[Date] ) )
+
+YoY %       = DIVIDE( [Total Revenue] - [Revenue LY], [Revenue LY] )
+
+-- UK tax year to date (ends 5 April):
+Revenue FYTD = TOTALYTD( [Total Revenue], 'Date'[Date], "04-05" )
+`)}`,
+    tasks:[
+    { id:"pbi5a", type:"reveal", title:"Write it: Previous month",
+      prompt:"Write a measure for last month's revenue so you can compare month on month.",
+      model:R`Revenue PM =
+CALCULATE( [Total Revenue], PREVIOUSMONTH( 'Date'[Date] ) )
+
+-- or: CALCULATE( [Total Revenue], DATEADD( 'Date'[Date], -1, MONTH ) )`,
+      why:"DATEADD is more flexible: it works at day, month, quarter or year level."},
+    { id:"pbi5b", type:"quiz", q:"Your YTD measure returns the same number as Total Revenue on every row. The most likely cause is…",
+      options:["DAX is broken","The visual uses Sales[OrderDate] instead of 'Date'[Date]","You need more data","TOTALYTD only works in Excel"], answer:1,
+      why:"Time intelligence needs the axis to come from the Date table. Using the fact table's date column is the classic mistake."}
+  ]},
+  { id:"pbi6", title:"Capstone: Finance dashboard",
+    lesson:`
+<p>Build a one-page <b>Sales &amp; Margin dashboard</b> from the sample data and publish it to GitHub as a portfolio piece.</p>
+<h3>Design rules</h3>
+<ul><li>KPI cards across the top: Revenue, GP %, YoY %, Orders.</li>
+<li>One trend (line: Revenue and Revenue LY by month), one breakdown (bar: GP by Category), and one table.</li>
+<li>Slicers for Region and Year. No more than about 6 visuals.</li>
+<li>Titles that tell the story: "GP % fell 2 pts in Q3, driven by Snacks", not just "GP % by month".</li></ul>
+<p class="note">"Publish to web" needs a work or school account. For a portfolio, export to PDF and take screenshots, then put the .pbix, the screenshots and a README in a GitHub repo.</p>`,
+    tasks:[
+    { id:"pbi6a", type:"build", title:"Ship the dashboard",
+      steps:["Build the measures: Revenue, Cost, GP, GP %, Orders, Avg Order Value, Revenue LY, YoY %, YTD","Lay out KPI cards, a trend line, a category bar chart, a region table and slicers","Add a tooltip page or drill-through for product detail","Write 3 insight titles from what the data actually shows","Export to PDF and screenshot it","Create a GitHub repo powerbi-sales-margin-dashboard with the .pbix, screenshots and a README","Add it as a project card on your portfolio"]}
+  ]}
+]},
+
+{ id:"llm", name:"Working with LLMs", short:"LLMs", color:"var(--llm)",
+  blurb:"How LLMs work, prompting, structured output, retrieval (RAG) and calling an API, with Python exercises and a live prompt lab.",
+  modules:[
+  { id:"llm1", title:"How LLMs work",
+    lesson:`
+<p>A large language model predicts the next <b>token</b> (a piece of a word) over and over. It doesn't look facts up. It produces likely text based on what it learned in training and what's in the <b>context window</b>.</p>
+<ul><li><b>Tokens:</b> roughly ¾ of a word in English. You pay per token, both input and output.</li>
+<li><b>Context window:</b> how much text the model can see at once (your prompt, documents and the conversation so far).</li>
+<li><b>Temperature:</b> lower gives more consistent output, higher gives more varied output. Use low for data extraction.</li>
+<li><b>Hallucination:</b> confident but wrong output. You reduce it by giving the source text, asking for quotes, and checking the output in code.</li></ul>`,
+    tasks:[
+    { id:"llm1a", type:"quiz", q:"You're extracting invoice fields into JSON. Which temperature?",
+      options:["High, for creativity","Low (around 0), for consistency","It makes no difference","Maximum"], answer:1,
+      why:"For extraction you want the same answer every time, so use a low temperature."},
+    { id:"llm1b", type:"quiz", q:"What's the most reliable way to stop a model making up figures in a summary?",
+      options:["Ask it nicely not to","Give it the source data and check its numbers in code","Use a longer prompt","Use a higher temperature"], answer:1,
+      why:"Ground the model in the real data, then check what matters (totals and IDs) in code. Never trust figures you haven't checked."}
+  ]},
+  { id:"llm2", title:"Prompt patterns",
+    lesson:`
+<p>Good prompts read like a brief to a smart new colleague. Include:</p>
+<ol><li><b>Role and goal:</b> who the model is and what the result is for.</li>
+<li><b>Context:</b> the data, wrapped in tags like <code>&lt;invoice&gt;…&lt;/invoice&gt;</code>.</li>
+<li><b>Rules:</b> what to do when something is missing or unclear.</li>
+<li><b>Output format:</b> exact JSON keys or headings.</li>
+<li><b>Examples:</b> one or two input → output pairs (few-shot).</li></ol>
+${code(R`
+You are an accounts-payable assistant. Extract fields from the invoice
+for import into Oracle.
+
+<invoice>
+{invoice_text}
+</invoice>
+
+Rules:
+- Dates as YYYY-MM-DD. Amounts as numbers, no £.
+- If a field is not on the invoice, use null. Never guess.
+
+Return only JSON:
+{"supplier": str, "invoice_no": str, "date": str, "net": number,
+ "vat": number, "total": number}
+`)}`,
+    tasks:[
+    { id:"llm2a", type:"reveal", title:"Improve this prompt",
+      prompt:"Rewrite this weak prompt: <i>\"Summarise this month's variances.\"</i>",
+      model:R`You are a management accountant writing for a non-finance ops manager.
+
+<variance_table>
+{table}
+</variance_table>
+
+Write a summary of November actuals vs budget:
+- Max 5 bullets, biggest £ variance first.
+- Each bullet: line, £ and % variance, the likely reason if the notes give one.
+- Do not invent reasons; say "reason not given" instead.
+- End with one line: overall over/under budget in £.`,
+      why:"It now says who it's for, gives the data, sets rules against making things up, and specifies the format."},
+    { id:"llm2b", type:"quiz", q:"Why wrap your data in tags like <code>&lt;invoice&gt;</code>?",
+      options:["It's required by the API","It separates your instructions from the data, so the model doesn't confuse them","It makes the response faster","It encrypts the data"], answer:1,
+      why:"Clear boundaries help the model tell instructions from content, and they reduce prompt injection from text inside documents."}
+  ]},
+  { id:"llm3", title:"Structured output",
+    lesson:`
+<p>To use model output in code, ask for JSON and then <b>parse and check it</b>. Models sometimes add text like "Here's the JSON:" or wrap the JSON in markdown code fences, so your code should cope with that.</p>
+${code(R`
+import json
+text = 'Sure! {"supplier": "Brakes", "total": 120.5} Hope that helps.'
+start, end = text.find("{"), text.rfind("}")
+data = json.loads(text[start:end + 1])
+`)}`,
+    tasks:[
+    { id:"llm3a", type:"code", title:"Pull JSON out of a reply",
+      prompt:"Write <code>extract_json(text)</code>, which returns the dict inside an LLM reply even when there's extra text or code fences around it. Raise <code>ValueError</code> if there's no JSON object.",
+      starter:R`import json
+
+def extract_json(text):
+    pass
+
+reply = 'Here you go:\n{"supplier": "Brakes", "total": 120.5}\nAnything else?'
+print(extract_json(reply))`,
+      tests:R`fence = chr(96) * 3
+r1 = extract_json('Here:\n' + fence + 'json\n{"supplier": "Brakes", "total": 120.5}\n' + fence)
+assert r1 == {"supplier": "Brakes", "total": 120.5}, f"got {r1}"
+assert extract_json('{"a": {"b": 1}}') == {"a": {"b": 1}}, "nested objects should work"
+try:
+    extract_json("Sorry, I can't find an invoice.")
+    raise AssertionError("should raise ValueError when there is no JSON")
+except ValueError:
+    pass`,
+      hint:"Find the first '{' and the last '}'. If either is missing, raise ValueError. json.JSONDecodeError is already a kind of ValueError.",
+      solution:R`import json
+
+def extract_json(text):
+    start, end = text.find("{"), text.rfind("}")
+    if start == -1 or end < start:
+        raise ValueError("No JSON object found")
+    return json.loads(text[start:end + 1])`},
+    { id:"llm3b", type:"code", title:"Check the extracted invoice",
+      prompt:"Write <code>validate_invoice(d)</code>, which returns a list of problems. Add <code>\"missing X\"</code> for each of supplier, invoice_no, date and total that is absent, None or \"\" (in that order), and <code>\"total is not a number\"</code> if total is present but isn't an int or float.",
+      starter:R`REQUIRED = ["supplier", "invoice_no", "date", "total"]
+
+def validate_invoice(d):
+    pass
+
+print(validate_invoice({"supplier": "Brakes", "total": "12"}))`,
+      tests:R`ok = {"supplier": "Brakes", "invoice_no": "B-1", "date": "2026-11-30", "total": 120.5}
+assert validate_invoice(ok) == [], f"got {validate_invoice(ok)}"
+r = validate_invoice({"supplier": "Brakes", "invoice_no": "B-1", "total": 5})
+assert r == ["missing date"], f"got {r}"
+r = validate_invoice({"supplier": "", "invoice_no": "B-1", "date": "x", "total": "12"})
+assert r == ["missing supplier", "total is not a number"], f"got {r}"`,
+      hint:"Loop over REQUIRED and use d.get(k) in (None, ''). Then use isinstance(d['total'], (int, float)).",
+      solution:R`REQUIRED = ["supplier", "invoice_no", "date", "total"]
+
+def validate_invoice(d):
+    problems = [f"missing {k}" for k in REQUIRED if d.get(k) in (None, "")]
+    t = d.get("total")
+    if t not in (None, "") and not isinstance(t, (int, float)):
+        problems.append("total is not a number")
+    return problems`}
+  ]},
+  { id:"llm4", title:"Retrieval (RAG) basics",
+    lesson:`
+<p><b>Retrieval-augmented generation</b> lets a model answer from <i>your</i> documents, like a finance procedures manual:</p>
+<ol><li><b>Chunk:</b> split documents into overlapping pieces.</li>
+<li><b>Retrieve:</b> find the chunks most relevant to the question. Real systems use embeddings, and here you'll use word overlap.</li>
+<li><b>Generate:</b> put those chunks in the prompt and tell the model to answer only from them.</li></ol>
+<p>Overlap matters: without it, an answer that falls across two chunks gets cut in half.</p>`,
+    tasks:[
+    { id:"llm4a", type:"code", title:"Chunk a document",
+      prompt:"Write <code>chunk_words(text, size, overlap)</code>, which splits text into chunks of <code>size</code> words where each chunk starts <code>size - overlap</code> words after the last, and stops once a chunk reaches the end. Raise <code>ValueError</code> if overlap ≥ size.",
+      starter:R`def chunk_words(text, size, overlap):
+    pass
+
+print(chunk_words("a b c d e f g", 3, 1))   # ['a b c', 'c d e', 'e f g']`,
+      tests:R`assert chunk_words("a b c d e f g", 3, 1) == ["a b c", "c d e", "e f g"], f"got {chunk_words('a b c d e f g', 3, 1)}"
+assert chunk_words("a b c d e f g", 10, 2) == ["a b c d e f g"]
+assert chunk_words("", 3, 1) == []
+assert chunk_words("a b c d", 2, 0) == ["a b", "c d"]
+try:
+    chunk_words("a b", 2, 2)
+    raise AssertionError("overlap >= size should raise ValueError")
+except ValueError:
+    pass`,
+      hint:"words = text.split(); step = size - overlap. Loop i over range(0, len(words), step) and break once i + size >= len(words).",
+      solution:R`def chunk_words(text, size, overlap):
+    step = size - overlap
+    if step <= 0:
+        raise ValueError("overlap must be smaller than size")
+    words = text.split()
+    chunks = []
+    for i in range(0, len(words), step):
+        chunks.append(" ".join(words[i:i + size]))
+        if i + size >= len(words):
+            break
+    return chunks`},
+    { id:"llm4b", type:"code", title:"Find the best chunk",
+      prompt:"Write <code>best_chunk(question, chunks)</code>, which returns the chunk that shares the most words with the question (lowercase, ignoring punctuation). If there's a tie, return the first.",
+      starter:R`import re
+
+def best_chunk(question, chunks):
+    pass
+
+docs = ["Refunds are processed within 14 days.",
+        "Invoices are due within 30 days of issue.",
+        "Our office is in Hammersmith."]
+print(best_chunk("When are invoices due?", docs))`,
+      tests:R`docs = ["Refunds are processed within 14 days.", "Invoices are due within 30 days of issue.", "Our office is in Hammersmith."]
+assert best_chunk("When are invoices due?", docs) == docs[1], f"got {best_chunk('When are invoices due?', docs)!r}"
+assert best_chunk("Where is the OFFICE?", docs) == docs[2], "matching should ignore case and punctuation"
+assert best_chunk("zzz", docs) == docs[0], "on a tie return the first chunk"`,
+      hint:"def words(s): return set(re.findall(r'[a-z0-9]+', s.lower())). Then max(chunks, key=lambda c: len(q & words(c))).",
+      solution:R`import re
+
+def words(s):
+    return set(re.findall(r"[a-z0-9]+", s.lower()))
+
+def best_chunk(question, chunks):
+    q = words(question)
+    return max(chunks, key=lambda c: len(q & words(c)))`}
+  ]},
+  { id:"llm5", title:"Calling an LLM API",
+    lesson:`
+<p>On your own computer, install the SDK with <code>pip install anthropic</code> and set your key as an environment variable. Never put a key in code you push to GitHub.</p>
+${code(R`
+# Windows:  setx ANTHROPIC_API_KEY "sk-ant-..."   (then open a new terminal)
+import anthropic, json
+
+client = anthropic.Anthropic()   # reads ANTHROPIC_API_KEY
+
+msg = client.messages.create(
+    model="claude-haiku-5-5",
+    max_tokens=500,
+    temperature=0,
+    system="You extract invoice data. Return only JSON.",
+    messages=[{"role": "user", "content": f"<invoice>{text}</invoice>"}],
+)
+reply = msg.content[0].text
+data = extract_json(reply)           # your function from module 3
+problems = validate_invoice(data)    # and this one
+print(msg.usage.input_tokens, msg.usage.output_tokens)
+`)}
+<p>You can get a key and buy a few pounds of credit at <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a>. Small tests cost pennies.</p>`,
+    tasks:[
+    { id:"llm5a", type:"quiz", q:"Where should your API key live?",
+      options:["In the Python file, so it's easy to find","In a README","In an environment variable or a .env file listed in .gitignore","In a GitHub issue"], answer:2,
+      why:"Bots scan GitHub for leaked keys within minutes. Keep keys in environment variables and .gitignore any .env file."},
+    { id:"llm5b", type:"build", title:"Make your first API call",
+      steps:["Create an API key and add £5 of credit","pip install anthropic","Set ANTHROPIC_API_KEY as an environment variable","Run the script above on a made-up invoice text","Print the token usage and work out the cost per invoice"]}
+  ]},
+  { id:"llm6", title:"Capstone: AI invoice extractor",
+    lesson:`
+<p>This is the demo project from your 30-day plan. It joins everything up: Python, LLMs and finance.</p>
+<h3>What it does</h3>
+<ol><li>Reads PDF invoices from a folder (<code>pip install pypdf</code> for text PDFs).</li>
+<li>Sends the text to an LLM with your extraction prompt (temperature 0).</li>
+<li>Parses and checks the JSON, including a check that net + VAT = total in Python.</li>
+<li>Writes good rows to <code>invoices.xlsx</code> and anything with problems to an <i>Exceptions</i> sheet.</li></ol>
+<p class="note">Use synthetic invoices only. Never put real supplier or employer data in a public repo or send it to an API without permission.</p>`,
+    tasks:[
+    { id:"llm6a", type:"build", title:"Ship the invoice extractor",
+      steps:["Create 10 fake invoice PDFs (Word → Save as PDF) with different layouts","Repo: ai-invoice-extractor with .gitignore (.env, input/, output/)","Extract text with pypdf and call the API with your prompt","Check fields and that net + VAT = total, with failures going to Exceptions","Write to Excel with pandas and openpyxl","Record a 60-second demo video and add it to the README","Add a portfolio card and post it on LinkedIn"]}
+  ]}
+]}
+];
+
+/* ================= STATE ================= */
+const KEY = "skillsprint.v1";
+let S = { done:{}, code:{}, notes:{}, reveal:{}, steps:{}, days:{} };
+function load(){ try{ const raw = localStorage.getItem(KEY); if(raw) S = Object.assign(S, JSON.parse(raw)); }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} renderXP(); }
+load();
+
+const XPV = { code:20, quiz:10, reveal:10, build:50 };
+const today = () => { const d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); };
+const ALL = []; TRACKS.forEach(t => t.modules.forEach(m => m.tasks.forEach(k => ALL.push({t, m, k}))));
+const findTask = id => ALL.find(x => x.k.id === id);
+const findMod = id => { for(const t of TRACKS) for(const m of t.modules) if(m.id===id) return {t,m}; };
+
+function complete(id){
+  if(S.done[id]) return;
+  S.done[id] = today();
+  S.days[today()] = (S.days[today()]||0) + 1;
+  save();
+}
+function xp(){ return Object.keys(S.done).reduce((a,id)=>{ const f=findTask(id); return a + (f?XPV[f.k.type]:0); },0); }
+function streak(){
+  let n=0; const d=new Date();
+  if(!S.days[today()]) d.setDate(d.getDate()-1);
+  for(;;){ const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); if(S.days[k]){ n++; d.setDate(d.getDate()-1);} else break; }
+  return n;
+}
+const trackPct = t => { const ks=t.modules.flatMap(m=>m.tasks); return Math.round(100*ks.filter(k=>S.done[k.id]).length/ks.length); };
+const modDone = m => m.tasks.every(k=>S.done[k.id]);
+const modPct = m => Math.round(100*m.tasks.filter(k=>S.done[k.id]).length/m.tasks.length);
+function renderXP(){ document.getElementById("xp").innerHTML = `<b>${xp()}</b> XP · <b>${streak()}</b>-day streak`; }
+
+/* ================= ROUTER ================= */
+const app = document.getElementById("app");
+function route(){
+  const h = location.hash.replace(/^#\/?/, "");
+  const [a,b] = h.split("/");
+  let k = "home";
+  if(a==="t" && b){ viewTrack(b); k=b; }
+  else if(a==="m" && b){ viewModule(b); k=(findMod(b)||{t:{id:""}}).t.id; }
+  else if(a==="lab"){ viewLab(); k="lab"; }
+  else viewHome();
+  document.querySelectorAll("#nav a").forEach(x=>x.classList.toggle("on", x.dataset.k===k));
+  renderXP(); window.scrollTo(0,0);
+}
+window.addEventListener("hashchange", route);
+
+/* ================= VIEWS ================= */
+function viewHome(){
+  const next = [];
+  for(const t of TRACKS){ const f = t.modules.flatMap(m=>m.tasks.map(k=>({t,m,k}))).find(x=>!S.done[x.k.id]); if(f) next.push(f); }
+  const totalTasks = ALL.length, doneTasks = Object.keys(S.done).filter(findTask).length;
+  const cells = []; const d = new Date(); d.setDate(d.getDate()-83 - d.getDay());
+  for(let i=0;i<84+new Date().getDay()+1;i++){ const k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); const n=S.days[k]||0; cells.push(`<i class="${n>=5?"l3":n>=3?"l2":n>=1?"l1":""}" title="${k}: ${n} done"></i>`); d.setDate(d.getDate()+1); }
+  app.innerHTML = `
+  <h1>Learn Python, Power BI &amp; LLMs by doing</h1>
+  <p class="lead">${totalTasks} hands-on tasks with a finance and data flavour. Python runs right here in your browser and every exercise checks your code.</p>
+  <div class="grid g3" style="margin-top:18px">
+    ${TRACKS.map(t=>`<a class="card track" href="#/t/${t.id}" style="--c:${t.color}"><div class="ring" style="--p:${trackPct(t)}"><span>${trackPct(t)}%</span></div><div><h3>${esc(t.short)}</h3><div class="muted">${t.modules.length} modules · ${t.modules.filter(modDone).length} complete</div></div></a>`).join("")}
+  </div>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card"><h3>Up next</h3><div class="next">
+      ${next.length? next.map(x=>`<a href="#/m/${x.m.id}"><span><span class="pill ${x.t.id}">${esc(x.t.short)}</span><span class="t">${esc(x.k.title||stripTags(x.k.q))}</span></span><span class="muted">${XPV[x.k.type]} XP</span></a>`).join("") : `<p>You've finished everything. Time to ship those capstones! 🎉</p>`}
+    </div></div>
+    <div class="card"><h3>Your activity</h3>
+      <div style="display:flex;gap:26px;flex-wrap:wrap"><div><div class="stat">${streak()}</div><div class="muted">day streak</div></div><div><div class="stat">${xp()}</div><div class="muted">XP</div></div><div><div class="stat">${doneTasks}/${totalTasks}</div><div class="muted">tasks done</div></div></div>
+      <div class="heat">${cells.join("")}</div>
+      <div class="muted" style="margin-top:6px">Last 12 weeks. Aim for at least one task a day.</div>
+    </div>
+  </div>
+  <h2>Your progress file</h2>
+  <div class="row"><button class="btn" onclick="exportProgress()">Export progress</button><label class="btn">Import progress<input type="file" accept=".json" hidden onchange="importProgress(this)"></label><button class="btn" onclick="resetProgress()">Reset</button></div>
+  <p class="muted">Progress is kept in this browser. Export it to back it up or move it to another device.</p>`;
+}
+const stripTags = s => String(s).replace(/<[^>]+>/g,"");
+
+function viewTrack(id){
+  const t = TRACKS.find(x=>x.id===id); if(!t) return viewHome();
+  app.innerHTML = `<a class="crumb" href="#/">← Dashboard</a>
+  <h1 style="color:${t.color}">${esc(t.name)}</h1><p class="lead">${esc(t.blurb)}</p>
+  <div class="mods" style="--c:${t.color};margin-top:18px">
+  ${t.modules.map((m,i)=>`<a href="#/m/${m.id}"><span class="num ${modDone(m)?"done":""}">${modDone(m)?"✓":i+1}</span><span style="flex:1"><b>${esc(m.title)}</b><div class="muted">${m.tasks.length} task${m.tasks.length>1?"s":""}${m.pandas?" · uses pandas":""}</div><div class="bar"><i style="width:${modPct(m)}%"></i></div></span></a>`).join("")}
+  </div>`;
+}
+
+function viewModule(id){
+  const f = findMod(id); if(!f) return viewHome();
+  const {t,m} = f; const i = t.modules.indexOf(m);
+  const prev = t.modules[i-1], nxt = t.modules[i+1];
+  app.innerHTML = `<a class="crumb" href="#/t/${t.id}">← ${esc(t.short)}</a>
+  <h1>${i+1}. ${esc(m.title)}</h1>
+  <div class="lesson">${m.lesson}</div>
+  <h2>Practice</h2>
+  <div id="tasks">${m.tasks.map(k=>taskHTML(k,t)).join("")}</div>
+  <h2>My notes</h2>
+  <textarea id="notes" rows="4" placeholder="Things to remember, links, questions…">${esc(S.notes[m.id]||"")}</textarea>
+  <div class="pager">${prev?`<a class="btn" href="#/m/${prev.id}">← ${esc(prev.title)}</a>`:"<span></span>"}${nxt?`<a class="btn" href="#/m/${nxt.id}">${esc(nxt.title)} →</a>`:`<a class="btn" href="#/t/${t.id}">Back to ${esc(t.short)}</a>`}</div>`;
+  document.getElementById("notes").addEventListener("input", e=>{ S.notes[m.id]=e.target.value; save(); });
+  m.tasks.forEach(k=>wireTask(k));
+}
+
+function badge(k){ return `<span class="badge ${S.done[k.id]?"done":""}" id="b-${k.id}">${S.done[k.id]?"✓ Done":XPV[k.type]+" XP"}</span>`; }
+function markBadge(k){ const b=document.getElementById("b-"+k.id); if(b){ b.className="badge done"; b.textContent="✓ Done"; } }
+
+function taskHTML(k){
+  const kind = {code:"Code",quiz:"Quiz",reveal:"Write it",build:"Project"}[k.type];
+  let body = "";
+  if(k.type==="code"){
+    body = `<p>${k.prompt}</p>
+    <textarea class="code" id="c-${k.id}" spellcheck="false" autocapitalize="off" autocomplete="off">${esc(S.code[k.id] ?? k.starter)}</textarea>
+    <div class="row"><button class="btn" data-run="${k.id}">▶ Run</button><button class="btn pri" data-check="${k.id}">✓ Check</button><button class="btn" data-hint="${k.id}">Hint</button><button class="btn" data-sol="${k.id}">Solution</button><button class="btn" data-reset="${k.id}">Reset</button></div>
+    <div class="out" id="o-${k.id}"></div>`;
+  } else if(k.type==="quiz"){
+    body = `<p>${k.q}</p>${k.options.map((o,i)=>`<button class="opt" data-q="${k.id}" data-i="${i}">${o}</button>`).join("")}<div class="why" id="w-${k.id}">${k.why}</div>`;
+  } else if(k.type==="reveal"){
+    body = `<p>${k.prompt}</p><textarea class="code" style="min-height:110px" id="r-${k.id}" spellcheck="false" placeholder="Write your answer first…">${esc(S.reveal[k.id]||"")}</textarea>
+    <div class="row"><button class="btn pri" data-show="${k.id}">Compare with model answer</button></div>
+    <div class="why" id="w-${k.id}">${code(k.model)}<p>${esc(k.why)}</p><div class="row"><button class="btn pri" data-got="${k.id}">I got it ✓</button></div></div>`;
+  } else if(k.type==="build"){
+    const st = S.steps[k.id]||{};
+    body = `<div class="check"><ul>${k.steps.map((s,i)=>`<li><label><input type="checkbox" data-step="${k.id}" data-i="${i}" ${st[i]?"checked":""}><span>${esc(s)}</span></label></li>`).join("")}</ul></div>`;
+  }
+  return `<div class="card task"><div class="hd"><h3>${kind}${k.title?": "+esc(k.title):""}</h3>${badge(k)}</div>${body}</div>`;
+}
+
+function wireTask(k){
+  const $ = s => document.querySelector(s);
+  if(k.type==="code"){
+    const ta = $("#c-"+k.id), out = $("#o-"+k.id);
+    ta.addEventListener("input", ()=>{ S.code[k.id]=ta.value; save(); });
+    ta.addEventListener("keydown", e=>{ if(e.key==="Tab"){ e.preventDefault(); const s=ta.selectionStart; ta.setRangeText("    ", s, ta.selectionEnd, "end"); S.code[k.id]=ta.value; save(); } if((e.ctrlKey||e.metaKey)&&e.key==="Enter"){ e.preventDefault(); $(`[data-check="${k.id}"]`).click(); } });
+    const show = (txt, cls) => { out.className = "out show "+(cls||""); out.textContent = txt; };
+    $(`[data-run="${k.id}"]`).onclick = async e => { e.target.disabled=true; show("Running…"); const r = await runPy(ta.value, null, k.pandas); show(r.out || "(no output)", r.ok?"":"bad"); e.target.disabled=false; };
+    $(`[data-check="${k.id}"]`).onclick = async e => { e.target.disabled=true; show(k.pandas && !pyPandas ? "Loading Python + pandas (first time only)…" : "Checking…"); const r = await runPy(ta.value, k.tests, k.pandas);
+      if(r.ok){ show((r.out? r.out+"\n":"")+"✅ All checks passed! +"+XPV.code+" XP", "ok"); complete(k.id); markBadge(k); }
+      else show((r.out? r.out+"\n":"")+"❌ "+r.err, "bad");
+      e.target.disabled=false; };
+    $(`[data-hint="${k.id}"]`).onclick = () => show("💡 "+k.hint);
+    $(`[data-sol="${k.id}"]`).onclick = () => { if(confirmSoft(out)) { show("Solution (read it, then type it yourself — that's how it sticks):\n\n"+k.solution); } };
+    $(`[data-reset="${k.id}"]`).onclick = () => { ta.value = k.starter; S.code[k.id]=k.starter; save(); show("Starter code restored."); };
+  } else if(k.type==="quiz"){
+    document.querySelectorAll(`[data-q="${k.id}"]`).forEach(btn=>btn.onclick=()=>{
+      const i=+btn.dataset.i;
+      if(i===k.answer){ btn.classList.add("right"); $("#w-"+k.id).classList.add("show"); complete(k.id); markBadge(k); }
+      else { btn.classList.add("wrong"); }
+    });
+    if(S.done[k.id]){ document.querySelector(`[data-q="${k.id}"][data-i="${k.answer}"]`).classList.add("right"); $("#w-"+k.id).classList.add("show"); }
+  } else if(k.type==="reveal"){
+    const ta=$("#r-"+k.id); ta.addEventListener("input",()=>{ S.reveal[k.id]=ta.value; save(); });
+    $(`[data-show="${k.id}"]`).onclick=()=>$("#w-"+k.id).classList.add("show");
+    $(`[data-got="${k.id}"]`).onclick=()=>{ complete(k.id); markBadge(k); };
+    if(S.done[k.id]) $("#w-"+k.id).classList.add("show");
+  } else if(k.type==="build"){
+    document.querySelectorAll(`[data-step="${k.id}"]`).forEach(cb=>cb.onchange=()=>{
+      S.steps[k.id]=S.steps[k.id]||{}; S.steps[k.id][cb.dataset.i]=cb.checked; save();
+      if(k.steps.every((_,i)=>S.steps[k.id][i])){ complete(k.id); markBadge(k); }
+    });
+  }
+}
+// Click "Solution" twice to show it: a nudge to try first, without a blocking dialog.
+function confirmSoft(out){ if(out.dataset.solArmed){ delete out.dataset.solArmed; return true; } out.dataset.solArmed="1"; out.className="out show"; out.textContent="Tried the hint? Click Solution again to see it."; return false; }
+
+/* ================= PYTHON (Pyodide) ================= */
+let pyodide = null, pyLoading = null, pyPandas = false;
+function ensurePy(){
+  if(pyLoading) return pyLoading;
+  pyLoading = new Promise((res, rej)=>{
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/pyodide/v0.26.4/full/pyodide.js";
+    s.onload = async ()=>{ try{ pyodide = await loadPyodide(); res(pyodide); }catch(e){ rej(e); } };
+    s.onerror = ()=>rej(new Error("Couldn't load Python. Check your internet connection."));
+    document.head.appendChild(s);
+  });
+  pyLoading.catch(()=>{ pyLoading=null; });
+  return pyLoading;
+}
+async function runPy(src, tests, needPandas){
+  let out = [];
+  try{
+    await ensurePy();
+    if(needPandas && !pyPandas){ await pyodide.loadPackage("pandas"); pyPandas = true; }
+  }catch(e){ return {ok:false, out:"", err:e.message}; }
+  pyodide.setStdout({batched: s=>out.push(s)});
+  pyodide.setStderr({batched: s=>out.push(s)});
+  const ns = pyodide.globals.get("dict")();
+  const clean = m => { const lines = String(m).trim().split("\n"); const i = lines.findIndex(l=>/File "<exec>"/.test(l)); return lines.slice(i>=0?i:Math.max(0,lines.length-4)).join("\n").replace(/^Traceback.*\n?/,""); };
+  try{ await pyodide.runPythonAsync(src, {globals: ns}); }
+  catch(e){ ns.destroy(); return {ok:false, out:out.join("\n"), err:"Your code raised an error:\n"+clean(e.message)}; }
+  if(tests){
+    try{ await pyodide.runPythonAsync(tests, {globals: ns}); }
+    catch(e){ ns.destroy(); const m=String(e.message).trim().split("\n"); const last=m[m.length-1]; return {ok:false, out:out.join("\n"), err: /AssertionError/.test(last) ? "Not quite: "+(last.replace(/^AssertionError:?\s*/,"")||"a check failed") : "Error while checking:\n"+clean(e.message)}; }
+  }
+  ns.destroy();
+  return {ok:true, out:out.join("\n")};
+}
+
+/* ================= PROMPT LAB ================= */
+const PRESETS = {
+  invoice:{sys:"You extract invoice data for an accounts-payable system. Return only JSON with keys supplier, invoice_no, date (YYYY-MM-DD), net, vat, total. Use null for anything missing. Never guess.",
+    user:"<invoice>\nBRAKES FOODSERVICE LTD\nInvoice No: BR-559201   Date: 28/11/2026\nTo: The Bhavan, Hammersmith\nChicken thighs 10kg  £64.00\nBasmati rice 20kg   £31.50\nSubtotal £95.50  VAT @20% £19.10  TOTAL £114.60\n</invoice>"},
+  variance:{sys:"You are a management accountant writing for a non-finance manager. Be concise. Do not invent reasons.",
+    user:"Summarise in max 4 bullets, biggest £ variance first:\n\nLine, Budget, Actual\nFood cost, 12000, 13450\nStaff, 18000, 17200\nUtilities, 2500, 3100 (note: energy price rise)\nMarketing, 1000, 400"},
+  dax:{sys:"You are a patient Power BI tutor. Explain simply, then give one example.",
+    user:"Explain the difference between SUM and SUMX in DAX, and when I need SUMX."},
+  python:{sys:"You are a Python code reviewer for a junior data analyst. Point out bugs first, then style. Be brief.",
+    user:"def total(rows):\n    t = 0\n    for r in rows:\n        t = t + r['amount']\n    return round(t)\n"}
+};
+function viewLab(){
+  let key=""; try{ key = localStorage.getItem("skillsprint.key")||""; }catch(e){}
+  app.innerHTML = `<h1>Prompt Lab</h1>
+  <p class="lead">Try real prompts against a live model, using your own Anthropic API key. Change the system prompt or temperature and compare the results.</p>
+  <div class="note">Your key is sent only to api.anthropic.com from your browser. It's stored in this browser only if you tick "Remember". Use a key with a low spending limit, and never paste real company data.</div>
+  <div class="grid g2 lab" style="margin-top:12px">
+    <div class="card">
+      <label>Preset</label><select id="lp"><option value="">Choose…</option><option value="invoice">Extract invoice JSON</option><option value="variance">Summarise variances</option><option value="dax">Explain DAX</option><option value="python">Review Python code</option></select>
+      <label>System prompt</label><textarea id="ls" rows="3"></textarea>
+      <label>Your message</label><textarea id="lu" rows="8" class="code" style="min-height:160px"></textarea>
+      <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
+        <div><label>Model</label><input id="lm" value="claude-haiku-5-5"></div>
+        <div><label>Temperature: <b id="ltv">0</b></label><input id="lt" type="range" min="0" max="1" step="0.1" value="0" style="padding:0"></div>
+      </div>
+      <label>API key</label><input id="lk" type="password" autocomplete="off" placeholder="sk-ant-…" value="${esc(key)}">
+      <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="lr" style="width:auto" ${key?"checked":""}> Remember on this device</label>
+      <div class="row"><button class="btn pri" id="lgo">Send</button></div>
+    </div>
+    <div class="card"><h3>Response</h3><div class="out show" id="lo" style="max-height:none;min-height:200px">The reply will appear here.</div><div class="muted" id="lus" style="margin-top:8px"></div>
+      <div class="row"><button class="btn" id="lchk">Check as invoice JSON</button></div></div>
+  </div>`;
+  const $=s=>document.querySelector(s);
+  $("#lp").onchange=e=>{ const p=PRESETS[e.target.value]; if(p){ $("#ls").value=p.sys; $("#lu").value=p.user; } };
+  $("#lt").oninput=e=>$("#ltv").textContent=e.target.value;
+  $("#lgo").onclick=async e=>{
+    const k=$("#lk").value.trim(); if(!k){ $("#lo").textContent="Add your API key first."; return; }
+    try{ if($("#lr").checked) localStorage.setItem("skillsprint.key",k); else localStorage.removeItem("skillsprint.key"); }catch(_){}
+    e.target.disabled=true; $("#lo").className="out show"; $("#lo").textContent="Thinking…"; $("#lus").textContent="";
+    const t0=performance.now();
+    try{
+      const body={model:$("#lm").value.trim(), max_tokens:1024, temperature:+$("#lt").value, messages:[{role:"user",content:$("#lu").value}]};
+      if($("#ls").value.trim()) body.system=$("#ls").value.trim();
+      const r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":k,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify(body)});
+      const j=await r.json();
+      if(!r.ok) throw new Error((j.error&&j.error.message)||("HTTP "+r.status));
+      $("#lo").textContent=(j.content||[]).filter(c=>c.type==="text").map(c=>c.text).join("\n");
+      $("#lus").textContent=`${j.usage.input_tokens} input + ${j.usage.output_tokens} output tokens · ${((performance.now()-t0)/1000).toFixed(1)}s`;
+      if(!S.labDays) S.labDays=0; S.labDays++; save();
+    }catch(err){ $("#lo").className="out show bad"; $("#lo").textContent="Error: "+err.message; }
+    e.target.disabled=false;
+  };
+  $("#lchk").onclick=async ()=>{
+    const txt=$("#lo").textContent;
+    const r = await runPy(`import json
+REQUIRED = ["supplier","invoice_no","date","total"]
+text = ${JSON.stringify(txt)}
+s, e = text.find("{"), text.rfind("}")
+if s == -1 or e < s:
+    print("No JSON object found")
+else:
+    d = json.loads(text[s:e+1])
+    probs = [f"missing {k}" for k in REQUIRED if d.get(k) in (None, "")]
+    t = d.get("total")
+    if t not in (None, "") and not isinstance(t, (int, float)):
+        probs.append("total is not a number")
+    try:
+        if abs(float(d.get("net") or 0) + float(d.get("vat") or 0) - float(t or 0)) > 0.01:
+            probs.append("net + vat does not equal total")
+    except (TypeError, ValueError):
+        pass
+    print("Parsed:", d)
+    print("Problems:", probs or "none ✅")`, null, false);
+    $("#lus").textContent = r.ok ? r.out : r.err;
+  };
+}
+
+/* ================= DATA DOWNLOAD & PROGRESS FILE ================= */
+function downloadData(){
+  let seed = 42; const rnd = () => (seed = (seed*1664525 + 1013904223) % 4294967296) / 4294967296;
+  const products = [["P01","Basmati Rice 5kg","Groceries",8.5,5.9],["P02","Masala Chai 250g","Beverages",4.2,2.1],["P03","Mango Lassi 1L","Beverages",3.1,1.6],["P04","Samosa Pack x12","Snacks",6.0,3.3],["P05","Bombay Mix 400g","Snacks",2.8,1.2],["P06","Ghee 500g","Groceries",7.9,5.4],["P07","Paneer 1kg","Chilled",9.5,6.6],["P08","Naan x6","Bakery",2.5,1.1],["P09","Gulab Jamun Tin","Sweets",3.6,1.9],["P10","Spice Box Gift Set","Gifts",18.0,9.8]];
+  const regions = [["R1","London","A. Patel"],["R2","South East","J. Smith"],["R3","Midlands","K. Ahmed"],["R4","North","L. Brown"],["R5","Scotland","M. Reid"]];
+  const rows = ["OrderID,OrderDate,ProductID,RegionID,Qty,UnitPrice,UnitCost"];
+  let id = 10000; const start = new Date(2025,0,1), end = new Date(2026,10,30);
+  for(let d = new Date(start); d <= end; d.setDate(d.getDate()+1)){
+    const season = 1 + 0.35*Math.sin((d.getMonth()-2)/12*2*Math.PI) + (d.getMonth()===9||d.getMonth()===10?0.4:0) + (d.getFullYear()===2026?0.12:0);
+    const orders = Math.round((2 + rnd()*3) * season);
+    for(let o=0;o<orders;o++){
+      id++; const lines = 1 + Math.floor(rnd()*3); const r = regions[Math.floor(rnd()**1.3*regions.length)];
+      const ds = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+      for(let l=0;l<lines;l++){
+        const p = products[Math.floor(rnd()*products.length)];
+        const qty = 1 + Math.floor(rnd()*12);
+        const costDrift = d >= new Date(2026,6,1) && p[2]==="Snacks" ? 1.12 : 1;
+        const price = (p[3]*(d.getFullYear()===2026?1.04:1)).toFixed(2);
+        rows.push([`SO${id}`, ds, p[0], r[0], qty, price, (p[4]*costDrift).toFixed(2)].join(","));
+      }
+    }
+  }
+  const files = {
+    "Sales.csv": rows.join("\n"),
+    "Products.csv": "ProductID,Product,Category,ListPrice\n"+products.map(p=>[p[0],p[1],p[2],p[3]].join(",")).join("\n"),
+    "Regions.csv": "RegionID,Region,Manager\n"+regions.map(r=>r.join(",")).join("\n")
+  };
+  Object.entries(files).forEach(([name, text], i) => setTimeout(()=>dl(name, text, "text/csv"), i*400));
+}
+function dl(name, text, type){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},1000); }
+function exportProgress(){ dl("skillsprint-progress-"+today()+".json", JSON.stringify(S,null,2), "application/json"); }
+function importProgress(input){
+  const f=input.files[0]; if(!f) return;
+  f.text().then(t=>{ try{ const j=JSON.parse(t); if(!j.done) throw 0; S=Object.assign({done:{},code:{},notes:{},reveal:{},steps:{},days:{}}, j); save(); route(); }catch(e){ alert("That file doesn't look like a Skill Sprint progress file."); } });
+}
+function resetProgress(){ if(!confirm("Delete all progress in this browser? Export first if you want a backup.")) return; S={done:{},code:{},notes:{},reveal:{},steps:{},days:{}}; save(); route(); }
+
+route();
+</script>
+</body>
+</html>

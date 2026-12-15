@@ -191,7 +191,7 @@ addEventListener('pageshow',function(e){if(e.persisted)end()});
 
 <header class="top" id="top">
   <a class="brand" href="#home">RITESH</a>
-  <nav class="nav"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="sheet/">Spreadsheet view</a><a href="rewind/">Career Rewind</a></nav>
+  <nav class="nav"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a><a href="sheet/">Spreadsheet view</a><a href="rewind/">Career Rewind</a><a href="learn/">Skill Sprint</a></nav>
   <div class="who" title="Switch profile"><span id="whoName">Guest</span><span class="av" id="whoAv" style="background:#1fd1b0">G</span></div>
 </header>
 
@@ -253,7 +253,7 @@ addEventListener('pageshow',function(e){if(e.persisted)end()});
     </div>
   </section>
 </main>
-<footer>© 2026 Ritesh Shetty · <a href="sheet/">Spreadsheet view</a> · <a href="rewind/">Career Rewind</a> · A streaming-style portfolio, built by hand · not affiliated with any streaming service</footer>
+<footer>© 2026 Ritesh Shetty · <a href="sheet/">Spreadsheet view</a> · <a href="rewind/">Career Rewind</a> · <a href="learn/">Skill Sprint</a> · A streaming-style portfolio, built by hand · not affiliated with any streaming service</footer>
 
 <div class="modal" id="modal" aria-hidden="true">
   <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="mT" style="position:relative">
@@ -290,6 +290,10 @@ const D = {
     p:'Month-end bank reconciliation, automated three ways: in SQL, as a formula-only Excel workbook and as a web app. All three give the same result: 11 of 14 bank lines matched automatically and the reconciliation balanced to £0.00, leaving only the real exceptions.',
     l:['SQL (SQLite): cleaning of raw UK exports, a recursive CTE that pulls invoice, PO and cheque numbers out of descriptions, and window functions (ROW_NUMBER) for one-to-one matching','Excel: no macros, Excel 2007+, with SMALL(IF()) array formulas, SUMPRODUCT and SUMIFS building the reconciliation statement','Matches by reference, by amount and date, and batched card settlements (one bank line = 2–3 till totals)','Case study covering the problem, approach and results, plus the checks I would run before live use'],
     c:['SQL','Window functions','Excel formulas','Reconciliation','JavaScript'],a:['Read the case study','https://github.com/Rsts24/bank-rec-matcher/blob/main/CASE_STUDY.md'],a2:['Try the web version','https://rsts24.github.io/bank-rec-matcher/']},
+  learn:{t:'Skill Sprint',g:'LEARN',bg:G.teal,badge:'NEW',m:'Learning tool',y:'2026',
+    p:'A self-paced learning app for Python, Power BI and LLMs that I built and use myself. Python runs in the browser (Pyodide), and 18 exercises check your code automatically against hidden tests.',
+    l:['Python track: from f-strings to pandas reconciliations and aged debt, all with finance examples','Power BI track: Power Query, star schema, DAX, CALCULATE and time intelligence, with a generated sample sales dataset','LLM track: prompting, JSON extraction and validation, chunking and retrieval for RAG, plus a live Prompt Lab using the Anthropic API','Progress dashboard with XP, streaks, an activity heatmap, notes and JSON export/import'],
+    c:['Python','Pyodide','Power BI','DAX','LLMs','JavaScript'],a:['Open Skill Sprint','https://rsts24.github.io/learn/'],a2:['View source','https://github.com/Rsts24/Rsts24.github.io/tree/main/learn']},
   rtw:{t:'Right to Work Tracker',g:'RTW',bg:G.rust,badge:'NEW',m:'Compliance tool',y:'2026',
     p:'A UK right to work compliance tracker for recruiters and agencies. It works out every follow-up check date from the check method, and flags any file that would not protect the employer from a civil penalty of up to £60,000 per worker.',
     l:['Follow-up rules for List A, List B Group 1 and 2, online share-code and Employer Checking Service checks, from the October 2026 Home Office guide','Flags checks done after the start date, missing evidence copies and expiry dates, and leavers whose 2-year retention period is over','Next 90 days strip, one-click reminder emails, a searchable register and CSV import/export','Covers workers, subcontractors and platform workers, now in scope from 1 October 2026'],
@@ -345,7 +349,7 @@ const D = {
   s4:{t:'Python for Data Science',g:'PY',bg:G.slate,badge:'CERTIFIED',m:'Codecademy',y:'Mar 2026',p:'Skill Path certificate (credential ID 4F866580-1).',l:['Data analysis with pandas','Cleaning, merging, aggregation and transformation'],c:['Python','pandas']},
   s5:{t:'BSc (Hons) First Class',g:'1st',bg:G.gold,m:'London Metropolitan University',y:'2021',p:'Business Computer Systems.',l:['Modules included Advanced Databases, E-commerce and Ethical Hacking','Also: HND Software Engineering (Merit), AAT Level 2 & 3 Accountancy','Microsoft MTA: Programming with HTML and CSS (2020)'],c:['Degree','HND','AAT']}
 };
-const rows = {tServices:['v1','v2','v3','v4','v5'],tProjects:['sql','rec','rtw','rent','coffee','greet','sites','vba','py'],tExp:['dnata','doclan','bhavan','dental','hit'],tSkills:['s1','s2','s3','s4','s5']};
+const rows = {tServices:['v1','v2','v3','v4','v5'],tProjects:['learn','sql','rec','rtw','rent','coffee','greet','sites','vba','py'],tExp:['dnata','doclan','bhavan','dental','hit'],tSkills:['s1','s2','s3','s4','s5']};
 const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const card = k => { const d=D[k]; return `<button class="card" data-open="${k}"><div class="thumb" style="background:${d.bg}">${d.badge?`<span class="badge">${esc(d.badge)}</span>`:''}<span class="g">${esc(d.g)}</span><h3>${esc(d.t)}</h3></div><div class="cbody"><span class="m">${esc(d.m)}</span>${esc(d.y)}</div></button>`; };
 for (const id in rows) document.getElementById(id).innerHTML = rows[id].map(card).join('');
